@@ -1,0 +1,9 @@
+Hello, world!
+This is a test file.
+
+It contains some lines,
+including empty lines above.
+
+	And a line with a	tab character.
+
+End of file.

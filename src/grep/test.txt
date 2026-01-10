@@ -1,0 +1,8 @@
+Hello World
+This is a Test file.
+The quick brown fox jumps over the lazy dog.
+HELLO WORLD
+test TEST Test
+Another line without the keyword.
+Pattern matching is fun.
+End of file.
