@@ -1,8 +1,4 @@
-# Simple Bash Utils
-
-Разработка утилит Bash по работе с текстом: cat, grep.
-
->💡 **Перед тем как начать работу над первым проектом, заполни эту [форму](http://opros.so/kAnXy).**
+# Simple Bash Utils*
 
 ## Contents
 

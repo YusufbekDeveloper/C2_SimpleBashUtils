@@ -1,8 +1,4 @@
-# Simple Bash Utils
-
-Matn bilan ishlash uchun Bash utilitalarini ishlab chiqish: cat, grep.
-
->💡 **Ushbu loyiha haqida biz bilan fikr-mulohazalaringizni baham ko’rish uchun [bu yerni bosing](http://opros.so/kAnXy).** Bu anonim bo’lib, jamoamizga ta’limni yaxshilashga yordam beradi. Loyihani tugatgandan so'ng darhol so'rovnomani to'ldirishni tavsiya qilamiz.
+# Simple Bash Utils*
 
 ## Contents
 
