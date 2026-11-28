@@ -8,8 +8,8 @@
 static int global_line_number = 1;
 static int global_prev_blank = 0;
 
-int main(int argc, char *argv[]) {
-  FILE *file_name;
+int main(int argc, char* argv[]) {
+  FILE* file_name;
   options opt = {0};
   int status = 0;
 
@@ -42,7 +42,7 @@ int main(int argc, char *argv[]) {
   return status;
 }
 
-int scan_opt(int argc, char **argv, options *opt) {
+int scan_opt(int argc, char** argv, options* opt) {
   int option, option_index = -1;
   int success = 1;
 
@@ -89,7 +89,7 @@ int scan_opt(int argc, char **argv, options *opt) {
   return success;
 }
 
-void cat_option(FILE *file_name, options *opt) {
+void cat_option(FILE* file_name, options* opt) {
   char file_buffer[FILE_BUFFER_MAX];
 
   while (fgets(file_buffer, FILE_BUFFER_MAX, file_name)) {
@@ -116,7 +116,7 @@ void cat_option(FILE *file_name, options *opt) {
   }
 }
 
-void char_option_cat(unsigned char ch, options *opt) {
+void char_option_cat(unsigned char ch, options* opt) {
   opt->print_ch_done = 0;
 
   if (opt->tt && ch == '\t') {

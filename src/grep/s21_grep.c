@@ -1,6 +1,6 @@
 #include "s21_grep.h"
 
-int main(int argc, char *argv[]) {
+int main(int argc, char* argv[]) {
   grep_flags flags;
   init_flags(&flags);
 
@@ -41,7 +41,7 @@ int main(int argc, char *argv[]) {
   return exit_code;
 }
 
-void init_flags(grep_flags *flags) {
+void init_flags(grep_flags* flags) {
   flags->e_flag = 0;
   flags->i_flag = 0;
   flags->v_flag = 0;
@@ -56,7 +56,7 @@ void init_flags(grep_flags *flags) {
   memset(flags->pattern_file, 0, MAX_FILENAME_LENGTH);
 }
 
-int parse_arguments(int argc, char *argv[], grep_flags *flags) {
+int parse_arguments(int argc, char* argv[], grep_flags* flags) {
   int opt;
   int option_index = 0;
 
@@ -122,8 +122,8 @@ int parse_arguments(int argc, char *argv[], grep_flags *flags) {
   return optind;
 }
 
-int process_file(const char *filename, grep_flags *flags, int file_count) {
-  FILE *file;
+int process_file(const char* filename, grep_flags* flags, int file_count) {
+  FILE* file;
   char line[MAX_LINE_LENGTH];
   int line_number = 0;
   int match_count = 0;
@@ -184,8 +184,8 @@ int process_file(const char *filename, grep_flags *flags, int file_count) {
   return found_match ? 0 : 1;
 }
 
-int process_pattern_file(const char *filename, grep_flags *flags) {
-  FILE *file = fopen(filename, "r");
+int process_pattern_file(const char* filename, grep_flags* flags) {
+  FILE* file = fopen(filename, "r");
   if (file == NULL) {
     if (!flags->s_flag) {
       perror(filename);
@@ -211,7 +211,7 @@ int process_pattern_file(const char *filename, grep_flags *flags) {
   return 0;
 }
 
-int match_line(const char *line, grep_flags *flags) {
+int match_line(const char* line, grep_flags* flags) {
   for (int i = 0; i < flags->pattern_count; i++) {
     regex_t regex;
     if (compile_regex(&regex, flags->patterns[i], flags->i_flag) != 0) {
@@ -229,8 +229,8 @@ int match_line(const char *line, grep_flags *flags) {
   return flags->v_flag ? 1 : 0;
 }
 
-void print_line(const char *line, const char *filename, int line_number,
-                grep_flags *flags, int file_count) {
+void print_line(const char* line, const char* filename, int line_number,
+                grep_flags* flags, int file_count) {
   if (file_count > 1 && !flags->h_flag && filename != NULL) {
     printf("%s:", filename);
   }
@@ -242,7 +242,7 @@ void print_line(const char *line, const char *filename, int line_number,
   printf("%s\n", line);
 }
 
-void print_count(const char *filename, int count, grep_flags *flags,
+void print_count(const char* filename, int count, grep_flags* flags,
                  int file_count) {
   if (file_count > 1 && !flags->h_flag && filename != NULL) {
     printf("%s:", filename);
@@ -250,9 +250,9 @@ void print_count(const char *filename, int count, grep_flags *flags,
   printf("%d\n", count);
 }
 
-void print_filename(const char *filename) { printf("%s\n", filename); }
+void print_filename(const char* filename) { printf("%s\n", filename); }
 
-int compile_regex(regex_t *regex, const char *pattern, int ignore_case) {
+int compile_regex(regex_t* regex, const char* pattern, int ignore_case) {
   int flags = REG_EXTENDED;
   if (ignore_case) {
     flags |= REG_ICASE;
@@ -260,8 +260,8 @@ int compile_regex(regex_t *regex, const char *pattern, int ignore_case) {
   return regcomp(regex, pattern, flags);
 }
 
-void print_matches_only(const char *line, const char *filename, int line_number,
-                        grep_flags *flags, int file_count) {
+void print_matches_only(const char* line, const char* filename, int line_number,
+                        grep_flags* flags, int file_count) {
   for (int i = 0; i < flags->pattern_count; i++) {
     regex_t regex;
     if (compile_regex(&regex, flags->patterns[i], flags->i_flag) != 0) {
@@ -269,7 +269,7 @@ void print_matches_only(const char *line, const char *filename, int line_number,
     }
 
     regmatch_t match;
-    const char *search_line = line;
+    const char* search_line = line;
 
     while (regexec(&regex, search_line, 1, &match, 0) == 0) {
       int should_print = !flags->v_flag;

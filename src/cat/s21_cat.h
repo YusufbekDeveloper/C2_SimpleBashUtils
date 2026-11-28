@@ -29,10 +29,10 @@ static struct option long_options[] = {
     {"show-nonprinting", no_argument, 0, 'v'},
     {0, 0, 0, 0}};
 
-static const char *short_options = "benstvET";
+static const char* short_options = "benstvET";
 
-int scan_opt(int argc, char **argv, options *opt);
-void cat_option(FILE *file_name, options *opt);
-void char_option_cat(unsigned char ch, options *opt);
+int scan_opt(int argc, char** argv, options* opt);
+void cat_option(FILE* file_name, options* opt);
+void char_option_cat(unsigned char ch, options* opt);
 
 #endif  // S21_CAT_H

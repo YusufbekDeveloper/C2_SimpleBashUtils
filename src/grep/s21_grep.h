@@ -29,18 +29,27 @@ typedef struct {
 } grep_flags;
 
 // Function prototypes
-void init_flags(grep_flags *flags);
-int parse_arguments(int argc, char *argv[], grep_flags *flags);
-int process_file(const char *filename, grep_flags *flags, int file_count);
-int process_pattern_file(const char *filename, grep_flags *flags);
-int match_line(const char *line, grep_flags *flags);
-void print_line(const char *line, const char *filename, int line_number,
-                grep_flags *flags, int file_count);
-void print_count(const char *filename, int count, grep_flags *flags,
+void init_flags(grep_flags* flags);
+
+int parse_arguments(int argc, char* argv[], grep_flags* flags);
+
+int process_file(const char* filename, grep_flags* flags, int file_count);
+
+int process_pattern_file(const char* filename, grep_flags* flags);
+
+int match_line(const char* line, grep_flags* flags);
+
+void print_line(const char* line, const char* filename, int line_number,
+                grep_flags* flags, int file_count);
+
+void print_count(const char* filename, int count, grep_flags* flags,
                  int file_count);
-void print_filename(const char *filename);
-int compile_regex(regex_t *regex, const char *pattern, int ignore_case);
-void print_matches_only(const char *line, const char *filename, int line_number,
-                        grep_flags *flags, int file_count);
+
+void print_filename(const char* filename);
+
+int compile_regex(regex_t* regex, const char* pattern, int ignore_case);
+
+void print_matches_only(const char* line, const char* filename, int line_number,
+                        grep_flags* flags, int file_count);
 
 #endif  // S21_GREP_H
